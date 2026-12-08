@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rich Text Editor UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head><body><main class="page">
+<header class="hero"><h1>RICH TEXT EDITOR UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+
+<section class="editor-section basic-section">
+<h2>BASIC TEXT EDITOR</h2>
+<div class="basic-editor card">
+  <div class="basic-toolbar" aria-label="Basic formatting toolbar">
+    <button data-command="bold" title="Bold"><b>B</b></button>
+    <button data-command="italic" title="Italic"><i>I</i></button>
+    <button data-command="underline" title="Underline"><u>U</u></button>
+    <button data-command="insertUnorderedList" title="Bulleted list">☷</button>
+    <button data-command="justifyLeft" title="Align left">☰</button>
+    <button data-command="justifyCenter" title="Align center">≡</button>
+    <button data-command="undo" title="Undo">↶</button>
+    <button data-command="redo" title="Redo">↷</button>
+  </div>
+  <div class="basic-content editable" id="basicEditor" contenteditable="true" spellcheck="true">
+    <h3>The Future of Web Design</h3>
+    <p>Design is not just about how a website looks. It is about creating an experience that feels simple, intuitive and memorable.</p>
+    <ul><li>Better user experience</li></ul>
+  </div>
+  <div class="basic-footer"><span class="basic-count">29 words · 170 characters</span><button class="save-basic" type="button">Save</button></div>
+</div>
+</section>
+
+<section class="editor-section premium-section">
+<h2>PREMIUM TEXT EDITOR</h2>
+<div class="premium-editor card">
+  <div class="premium-toolbar" role="toolbar" aria-label="Rich text formatting">
+    <button data-command="undo" title="Undo">↶</button>
+    <button data-command="redo" title="Redo">↷</button>
+    <select id="formatBlock" aria-label="Text style">
+      <option value="P">Normal</option><option value="H1">Heading 1</option><option value="H2">Heading 2</option><option value="H3">Heading 3</option><option value="BLOCKQUOTE">Quote</option>
+    </select>
+    <button data-command="bold" title="Bold"><b>B</b></button>
+    <button data-command="italic" title="Italic"><i>I</i></button>
+    <button data-command="underline" title="Underline"><u>U</u></button>
+    <button data-command="strikeThrough" title="Strikethrough"><s>S</s></button>
+    <label class="color-tool" title="Text color">A<input id="textColor" type="color" value="#6848d8" aria-label="Text color"></label>
+    <button data-command="justifyLeft" title="Align left">☰</button>
+    <button data-command="justifyCenter" title="Align center">≡</button>
+    <button data-command="justifyRight" title="Align right">☷</button>
+    <button data-command="insertUnorderedList" title="Bulleted list">•≡</button>
+    <button data-command="insertOrderedList" title="Numbered list">1≡</button>
+    <button id="insertLink" title="Insert link">↗</button>
+    <button id="insertImage" title="Insert image">▧</button>
+    <button id="moreTools" title="More tools">•••</button>
+  </div>
+  <div class="premium-content editable" id="premiumEditor" contenteditable="true" spellcheck="true">
+    <p>The Future of Web Design</p>
+    <p>Design is not just about how a website looks. It is about creating an experience that feels simple, intuitive and memorable.</p>
+    <p>Better user experience</p>
+  </div>
+  <div class="premium-footer">
+    <span class="count-pill" id="premiumCount">Words 29&nbsp; · &nbsp;Characters 170</span>
+    <div class="save-group"><span class="save-status" id="saveStatus"><i></i> Draft Saved</span><button class="save-premium" id="savePremium" type="button">▣ Save Changes</button></div>
+  </div>
+</div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+<section class="code-grid">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;div class="premium-editor"&gt;
+  &lt;div class="premium-toolbar"&gt;
+    &lt;button data-command="undo"&gt;↶&lt;/button&gt;
+    &lt;button data-command="redo"&gt;↷&lt;/button&gt;
+    &lt;select id="formatBlock"&gt;...&lt;/select&gt;
+    &lt;button data-command="bold"&gt;B&lt;/button&gt;
+    &lt;button data-command="italic"&gt;I&lt;/button&gt;
+    &lt;button data-command="underline"&gt;U&lt;/button&gt;
+    &lt;button data-command="strikeThrough"&gt;S&lt;/button&gt;
+    &lt;button data-command="justifyLeft"&gt;≡&lt;/button&gt;
+    &lt;button data-command="insertUnorderedList"&gt;•&lt;/button&gt;
+    &lt;button data-command="insertOrderedList"&gt;1&lt;/button&gt;
+    &lt;button id="insertLink"&gt;↗&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div contenteditable="true"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-editor</em> {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(65,75,110,.12);
+  overflow: hidden;
+}
+<em>.premium-toolbar</em> {
+  display: flex; align-items: center;
+  gap: 5px; padding: 12px 14px;
+  border-bottom: 1px solid #ececf2;
+}
+<em>.premium-content</em> {
+  min-height: 210px;
+  padding: 24px 28px;
+  outline: none; line-height: 1.7;
+}
+<em>.premium-footer</em> {
+  display: flex; justify-content: space-between;
+  align-items: center; padding: 12px 16px;
+  background: #fafaff;
+}</code></pre></div>
+</section>
+</main><script src="js/app.js"></script></body></html>
